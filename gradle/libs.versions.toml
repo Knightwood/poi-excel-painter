@@ -1,0 +1,44 @@
+[versions]
+kotlin = "2.4.21"
+coroutines = "1.10.1"
+ksp = "2.2.10-2.0.2"
+#koin
+koin = "4.0.2"
+koin-annotation = "2.0.0"
+okio = "3.10.2"
+
+autoServiceKsp = "1.2.0"
+autoService = "1.1.1"
+
+[libraries]
+kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.8.1" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+
+# koin -kotlin
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin" }
+koin-core = { module = "io.insert-koin:koin-core" }
+koin-core-coroutines = { module = "io.insert-koin:koin-core-coroutines" }
+#ksp、poet
+ksp-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
+kotlin-poet-ksp = { module = "com.squareup:kotlinpoet-ksp", version = "2.2.0" }
+kotlin-poet = { module = "com.squareup:kotlinpoet", version = "2.2.0" }
+
+# 日志输出。
+slf4j-api= {module="org.slf4j:slf4j-api",version="2.0.15"}
+slf4j-logback = {module="ch.qos.logback:logback-classic",version="1.5.12"}
+slf4j-api-kotlin = { module = "com.github.knightwood:slf4j-api-kotlin", version = "0.0.7" }
+
+autoService-ksp = { module = "dev.zacsweers.autoservice:auto-service-ksp", version.ref = "autoServiceKsp" }
+autoService-annoations = { module = "com.google.auto.service:auto-service-annotations", version.ref = "autoService" }
+
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+vanniktech-mavenPublish = { id = "com.vanniktech.maven.publish", version = "0.34.0" }
+
+[bundles]
+logging-api = ["slf4j-api", "slf4j-api-kotlin"]
+logging-jvm = ["slf4j-api", "slf4j-api-kotlin", "slf4j-logback"]
